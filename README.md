@@ -1,0 +1,41 @@
+# 马钰翔的个人学术主页
+
+纯静态网页，不需要安装任何东西，可以直接放到 GitHub Pages 上。
+
+## 文件说明
+
+- `index.html`：网页骨架，一般不用改
+- `assets/js/data.js`：**所有内容都在这里**（简介、新闻、论文、教育、荣誉）。改内容只改这个文件
+- `assets/css/style.css`：颜色和排版
+- `assets/js/main.js`：中英文切换、深色模式、论文筛选、点击放大图片
+- `assets/img/photo.png`：头像，换照片就用同名文件替换
+- `assets/img/thumb-*.jpg`：每篇论文的首页缩略图（`data.js` 里每篇论文的 `thumb` 指向它）
+
+## 本地预览
+
+直接双击 `index.html` 用浏览器打开即可。
+
+## 部署到 GitHub Pages（约 5 分钟）
+
+1. 登录 GitHub，新建一个仓库，名字必须是 `你的用户名.github.io`（比如用户名是 myxseu，就叫 `myxseu.github.io`），设为 Public。
+2. 把本文件夹里的所有文件（包括隐藏文件 `.nojekyll`）上传到仓库根目录。
+   - 网页上传：仓库页面点 Add file → Upload files，把文件夹内容拖进去，点 Commit。
+   - 或命令行：
+     ```bash
+     git init
+     git add .
+     git commit -m "first version"
+     git branch -M main
+     git remote add origin https://github.com/你的用户名/你的用户名.github.io.git
+     git push -u origin main
+     ```
+3. 仓库 Settings → Pages，Source 选 `Deploy from a branch`，分支选 `main`、目录选 `/ (root)`，保存。
+4. 等 1～2 分钟，打开 `https://你的用户名.github.io` 就能看到。
+
+## 以后怎么更新
+
+- 论文录用、拿奖、发新闻：改 `assets/js/data.js` 里对应的列表，保存后重新上传（或 `git push`）即可。
+- 在审稿期、还没公开的论文先不放到主页上。等论文公开（arXiv 或录用）后，在 `data.js` 的 `pubs` 里照着已有条目的格式加一条即可。
+- 加一篇新论文的首页图：把论文第一页截图或导出成图片（宽约 520 像素、横向即可，只要上半页），放进 `assets/img/`，再在 `data.js` 里这篇论文的 `thumb` 写上路径。没有图就留空，会显示占位图。
+- 论文按 `year` 分组显示；`highlight: true` 会加淡黄色底，用来标出自己是一作/共一的论文。
+- 注意：审稿保密版 PDF 和它们的截图都不要上传到这个仓库。
