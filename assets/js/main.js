@@ -62,7 +62,7 @@
   function render() {
     const u = UI[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = lang === "zh" ? "马钰翔 | 个人主页" : "Yuxiang Ma";
+    document.title = lang === "zh" ? "马钰翔" : "马钰翔 | Yuxiang Ma";
     document.querySelectorAll("[data-i]").forEach(el => el.textContent = u[el.dataset.i]);
     document.querySelectorAll("[data-k]").forEach(el => el.textContent = T(S[el.dataset.k]));
     document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));

@@ -21,8 +21,8 @@ window.SITE = {
   photo: "assets/img/photo.jpg",
 
   bio: {
-    en: "I study multimodal retrieval, and most of my work is on composed image retrieval: finding a target image from a reference image plus a short text that describes the change. Recently I have been exploring how multimodal large language models (MLLMs) can handle this task without retraining, as in SkillCIR. I am pursuing an M.S. in Software Engineering at Southeast University (since 2025) as a member of the PALM Lab, advised by {advisor}. I earned my B.Eng. in Artificial Intelligence at China University of Mining and Technology, ranked 2nd of 106 in my major. If our interests overlap, feel free to email me.",
-    zh: "我做多模态检索，主要研究组合图像检索：给定一张参考图和一句描述修改的文字，找出想要的目标图片。最近在探索怎样让多模态大模型（MLLM）不重新训练也能做好这件事，比如 SkillCIR。我目前在东南大学攻读软件工程硕士（2025 年入学），是模式学习与挖掘实验室（PALM）的成员，导师为{advisor}。本科就读于中国矿业大学人工智能专业，专业排名 2/106。如果你也关注相关方向，欢迎发邮件交流。"
+    en: "I work on multimodal retrieval, especially composed image retrieval. I am an M.S. student in Software Engineering at Southeast University (since 2025) and a member of the PALM Lab, advised by {advisor}. If our interests overlap, feel free to email me.",
+    zh: "我主要研究多模态检索，尤其是组合图像检索。目前在东南大学攻读软件工程硕士（2025 年入学），是模式学习与挖掘实验室（PALM）的成员，导师为{advisor}。如果你也关注相关方向，欢迎发邮件交流。"
   },
   advisor: { en: "Prof. Yuheng Jia", zh: "贾育衡教授" },
   interests: [
