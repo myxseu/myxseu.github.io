@@ -44,4 +44,4 @@
 在 `assets/js/data.js` 的 `news` 里加一条：`pub` 填论文的 `id`，文字里写 `{title}`，页面会自动换成论文全名（斜体，点击跳到下面的论文条目）。`links` 可选，比如代码或 arXiv 链接。
 
 ### 浏览器标签页图标
-`assets/img/favicon.svg`（主用）、`favicon-32.png`（老浏览器）、`apple-touch-icon.png`（苹果设备加到主屏幕时用），都是蓝底白色“马”字。标签页标题中文模式显示“马钰翔”，英文模式显示“马钰翔 | Yuxiang Ma”。
+`assets/img/favicon.svg`（主用）、`favicon-32.png`（老浏览器）、`apple-touch-icon.png`（苹果设备加到主屏幕时用），都是蓝底白色放大镜。标签页标题中文模式显示“马钰翔”，英文模式显示“马钰翔 | Yuxiang Ma”。
