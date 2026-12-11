@@ -8,8 +8,8 @@
 - `assets/js/data.js`：**所有内容都在这里**（简介、新闻、论文、教育、荣誉）。改内容只改这个文件
 - `assets/css/style.css`：颜色和排版
 - `assets/js/main.js`：中英文切换、深色模式、论文筛选、点击放大图片
-- `assets/img/photo.png`：头像，换照片就用同名文件替换
-- `assets/img/thumb-*.jpg`：每篇论文的首页缩略图（`data.js` 里每篇论文的 `thumb` 指向它）
+- `assets/img/photo.jpg`：头像（竖版 3:4，600×800），换照片就用同名文件替换
+- `assets/img/page1-*.jpg`：每篇论文完整的第一页图片（`thumb` 指向它）；点击会打开 `pdf` 字段里的 PDF（arXiv 论文链到 arXiv 的 PDF，SkillCIR 用 `assets/papers/` 里的正式版 PDF）
 
 ## 本地预览
 
@@ -36,6 +36,9 @@
 
 - 论文录用、拿奖、发新闻：改 `assets/js/data.js` 里对应的列表，保存后重新上传（或 `git push`）即可。
 - 在审稿期、还没公开的论文先不放到主页上。等论文公开（arXiv 或录用）后，在 `data.js` 的 `pubs` 里照着已有条目的格式加一条即可。
-- 加一篇新论文的首页图：把论文第一页截图或导出成图片（宽约 520 像素、横向即可，只要上半页），放进 `assets/img/`，再在 `data.js` 里这篇论文的 `thumb` 写上路径。没有图就留空，会显示占位图。
+- 加一篇新论文：把 PDF 第一页整页导出成图片（例如 `pdftoppm -f 1 -l 1 -r 150 -png paper.pdf page1`，再缩到宽 800 像素左右，不要裁剪），放进 `assets/img/`；在 `data.js` 里写上 `thumb`（图片路径）和 `pdf`（arXiv 的 PDF 链接，或放进 `assets/papers/` 的 PDF）。
 - 论文按 `year` 分组显示；`highlight: true` 会加淡黄色底，用来标出自己是一作/共一的论文。
 - 注意：审稿保密版 PDF 和它们的截图都不要上传到这个仓库。
+
+### 新闻（News）怎么写
+在 `assets/js/data.js` 的 `news` 里加一条：`pub` 填论文的 `id`，文字里写 `{title}`，页面会自动换成论文全名（斜体，点击跳到下面的论文条目）。`links` 可选，比如代码或 arXiv 链接。

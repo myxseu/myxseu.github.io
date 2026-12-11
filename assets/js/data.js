@@ -18,7 +18,7 @@ window.SITE = {
     github: "https://github.com/myxseu"
   },
   advisorUrl: "",                         // 可选：导师主页链接
-  photo: "assets/img/photo.png",
+  photo: "assets/img/photo.jpg",
 
   bio: {
     en: "I study multimodal retrieval, and most of my work is on composed image retrieval: finding a target image from a reference image plus a short text that describes the change. Recently I have been exploring how multimodal large language models (MLLMs) can handle this task without retraining, as in SkillCIR. I am pursuing an M.S. in Software Engineering at Southeast University (since 2025) as a member of the PALM Lab, advised by {advisor}. I earned my B.Eng. in Artificial Intelligence at China University of Mining and Technology, ranked 2nd of 106 in my major. If our interests overlap, feel free to email me.",
@@ -33,18 +33,23 @@ window.SITE = {
 
   /* 新闻：date 写 "2026.10" 这样的格式；不知道月份的先写年份 */
   news: [
-    { date: "2026.10", url: "https://arxiv.org/abs/2610.12048",
-      en: "EUA-Cal, a paper on model calibration that I co-authored, was released on arXiv.",
-      zh: "参与的模型校准论文 EUA-Cal 在 arXiv 公开。" },
-    { date: "2026",
-      en: "SkillCIR is accepted to AAAI 2027 (co-first author, listed first). Code is open-sourced.",
-      zh: "SkillCIR 被 AAAI 2027 录用（共同第一作者，排名第一），代码已开源。" },
-    { date: "2026",
-      en: "Plume is accepted to ACM MM 2026.",
-      zh: "Plume 被 ACM MM 2026 录用。" },
-    { date: "2026",
-      en: "Routing Before Looking is accepted to Findings of EMNLP 2026.",
-      zh: "Routing Before Looking 被 Findings of EMNLP 2026 录用。" }
+    /* {title} 会被替换成论文全名（斜体，点击跳到下面的论文条目）；pub 填论文的 id */
+    { date: "2026.12", pub: "skillcir",
+      links: [{ label: "Code", url: "https://github.com/myxseu/SkillCIR" }],
+      en: "{title} was accepted to AAAI 2027. It lets a frozen multimodal large language model learn skill banks from retrieval feedback, so it can do composed image retrieval without any training. The code is open-sourced on GitHub.",
+      zh: "论文 {title} 被 AAAI 2027 录用。这项工作让冻结的多模态大模型从检索反馈中学习技能库，不需要训练就能做组合图像检索。代码已在 GitHub 开源。" },
+    { date: "2026.10", pub: "euacal",
+      links: [{ label: "arXiv", url: "https://arxiv.org/abs/2610.12048" }],
+      en: "{title} (EUA-Cal) is now public on arXiv. It uses the model from early in training as an uncertainty anchor, so the final model is less overconfident.",
+      zh: "论文 {title}（EUA-Cal）已在 arXiv 公开。它把训练早期的模型当作不确定性的参照，让训练后的模型不那么过度自信。" },
+    { date: "2026.08", pub: "routing",
+      links: [{ label: "arXiv", url: "https://arxiv.org/abs/2608.20805" }],
+      en: "{title} was accepted to Findings of EMNLP 2026. The work is on finding the right evidence in long videos for each question.",
+      zh: "论文 {title} 被 Findings of EMNLP 2026 录用。这项工作研究在长视频里按问题找到需要的证据。" },
+    { date: "2026.07", pub: "plume",
+      links: [{ label: "arXiv", url: "https://arxiv.org/abs/2604.02073" }],
+      en: "{title} was accepted to ACM MM 2026. The work is on universal multimodal embedding.",
+      zh: "论文 {title} 被 ACM MM 2026 录用。这项工作研究通用的多模态检索表征。" }
   ],
 
   /* 论文：status 为 "accepted" 或 "review"；me 用来加粗本人名字；* 表示共同第一作者
@@ -52,8 +57,8 @@ window.SITE = {
      thumb 是论文首页缩略图，放在 assets/img/ 里；没有就留空，会显示占位图 */
   me: "Y. Ma",
   pubs: [
-    { status: "accepted", venue: "AAAI 2027", tier: "CCF-A", year: 2027, highlight: true,
-      thumb: "assets/img/thumb-skillcir.jpg",
+    { id: "skillcir", status: "accepted", venue: "AAAI 2027", tier: "CCF-A", year: 2027, highlight: true,
+      thumb: "assets/img/page1-skillcir.jpg", pdf: "assets/papers/SkillCIR-AAAI2027.pdf",
       title: "SkillCIR: A Unified Framework for Skillbank Learning and Skillbank-Guided Inference in Composed Image Retrieval",
       authors: "Y. Ma*, T. Wang*, Y. Chen, Z. Hua, Y. Xie, X. Tang, H. Guo, Y. Jia",
       topic: { en: "Composed Image Retrieval", zh: "组合图像检索" },
@@ -63,22 +68,22 @@ window.SITE = {
       },
       links: [{ label: "Code", url: "https://github.com/myxseu/SkillCIR" }] },
 
-    { status: "accepted", venue: "ACM MM 2026", tier: "CCF-A", year: 2026,
-      thumb: "assets/img/thumb-plume.jpg",
+    { id: "plume", status: "accepted", venue: "ACM MM 2026", tier: "CCF-A", year: 2026,
+      thumb: "assets/img/page1-plume.jpg", pdf: "https://arxiv.org/pdf/2604.02073",
       title: "Plume: Latent Reasoning Based Universal Multimodal Embedding",
       authors: "C. He, X. Hao, T. Yang, Y. Ma, Y. Jia, L. Wu, C. Zhao, H. Guo, J. Wang",
       topic: { en: "Multimodal Embedding", zh: "多模态检索表征" },
       links: [{ label: "arXiv", url: "https://arxiv.org/abs/2604.02073" }] },
 
-    { status: "accepted", venue: "EMNLP 2026 Findings", tier: "CCF-B", year: 2026,
-      thumb: "assets/img/thumb-routing.jpg",
+    { id: "routing", status: "accepted", venue: "EMNLP 2026 Findings", tier: "CCF-B", year: 2026,
+      thumb: "assets/img/page1-routing.jpg", pdf: "https://arxiv.org/pdf/2608.20805",
       title: "Routing Before Looking: Query-Adaptive Evidence Acquisition for Long-form Video Understanding",
       authors: "T. Wang, X. Wu, Y. Ma, R. Liang, J. Kang, Y. Hao, Z. Wei, L. Qu, H. Guo, J. Wang",
       topic: { en: "Long-Video Evidence Retrieval", zh: "长视频证据检索" },
       links: [{ label: "arXiv", url: "https://arxiv.org/abs/2608.20805" }] },
 
-    { status: "review", venue: "ICLR 2027", tier: { en: "Under Review", zh: "在投" }, year: 2027,
-      thumb: "assets/img/thumb-euacal.jpg",
+    { id: "euacal", status: "review", venue: "ICLR 2027", tier: { en: "Under Review", zh: "在投" }, year: 2027,
+      thumb: "assets/img/page1-euacal.jpg", pdf: "https://arxiv.org/pdf/2610.12048",
       title: "Do Not Train Away Uncertainty: Early Uncertainty Anchored Calibration",
       authors: "Y. Xie, J. Tang, Z. Hua, Y. Ma, S. Qin, Y. Hou, H. Liu, J. Hou, Y. Jia",
       topic: { en: "Model Calibration", zh: "模型置信度校准" },

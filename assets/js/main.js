@@ -4,20 +4,16 @@
   const UI = {
     en: { about: "About", news: "News", pubs: "Publications", edu: "Education", honors: "Honors",
       all: "All", accepted: "Accepted", review: "Under review",
-      legend: "* Equal contribution. My name is in bold. Shaded entries are papers where I am (co-)first author. Click a thumbnail to enlarge it.",
+      legend: "* Equal contribution. My name is in bold. Shaded entries are papers where I am (co-)first author. Click a first page to open the full PDF in your browser.",
       top: "↑ Top", hiddenNote: "Title, authors and first page are withheld during double-blind review.",
       email: "Email", scholar: "Google Scholar", github: "GitHub", updated: "Last updated",
-      firstPage: "First page of the paper", photo: "Photo",
-      glance: "My research in one picture: given a reference image and a sentence describing the change, find the target image. In SkillCIR, a frozen MLLM writes the target description and checks candidates using skill banks it learned from retrieval feedback.",
-      g: { query: "Image + edit text", compose: "Compose", verify: "Verify", skills: "learned skill banks · no training", results: "Ranked results" } },
+      firstPage: "First page of the paper", openPdf: "Open the PDF", photo: "Photo", },
     zh: { about: "关于我", news: "新闻", pubs: "论文", edu: "教育经历", honors: "荣誉",
       all: "全部", accepted: "已录用", review: "在投",
-      legend: "* 表示共同第一作者，加粗为本人；带底色的是我为（共同）第一作者的论文。点击缩略图可放大。",
+      legend: "* 表示共同第一作者，加粗为本人；带底色的是我为（共同）第一作者的论文。点击论文首页，可在浏览器里打开完整 PDF。",
       top: "回到顶部 ↑", hiddenNote: "双盲审稿期间，暂不公开标题、作者和论文首页。",
       email: "邮箱", scholar: "谷歌学术", github: "GitHub", updated: "最近更新",
-      firstPage: "论文首页", photo: "照片",
-      glance: "一张图看懂我的研究：给一张参考图和一句“想怎么改”的话，找出目标图片。在 SkillCIR 中，冻结的多模态大模型先写出目标描述，再验证候选图片，用的是它从检索反馈里学到的技能库。",
-      g: { query: "参考图 + 修改文本", compose: "生成描述", verify: "验证候选", skills: "学到的技能库 · 无需训练", results: "检索结果排序" } }
+      firstPage: "论文首页", openPdf: "打开 PDF", photo: "照片", }
   };
   const ICON = {
     mail: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
@@ -48,12 +44,12 @@
           <p class="meta-line">${statusPill}<span class="pill">${esc(T(p.role))}</span></p>
           <p class="note">${u.hiddenNote}</p></div></article>`;
     }
-    const thumb = p.thumb
-      ? `<button type="button" class="thumb" data-big="${esc(p.thumb)}" aria-label="${esc(u.firstPage)}: ${esc(p.title)}">
-           <img src="${esc(p.thumb)}" alt="${esc(u.firstPage)}" loading="lazy" width="520" height="405">${badge}</button>`
+    const thumb = p.thumb && p.pdf
+      ? `<a class="thumb" href="${esc(p.pdf)}" target="_blank" rel="noopener" title="${esc(u.openPdf)}" aria-label="${esc(u.openPdf)}: ${esc(p.title)}">
+           <img src="${esc(p.thumb)}" alt="${esc(u.firstPage)}" loading="lazy" width="800" height="1036"></a>`
       : `<div class="thumb ph" aria-hidden="true">${badge}</div>`;
-    const links = (p.links || []).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('<span class="sep">/</span>');
-    return `<article class="pub${p.highlight ? " hl" : ""}">${thumb}
+    const links = (p.pdf ? [{ label: "PDF", url: p.pdf }] : []).concat(p.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('<span class="sep">/</span>');
+    return `<article class="pub${p.highlight ? " hl" : ""}"${p.id ? ` id="pub-${esc(p.id)}"` : ""}>${thumb}
       <div class="pbody">
         <h3>${esc(p.title)}</h3>
         <p class="authors">${authors(p.authors)}</p>
@@ -69,7 +65,6 @@
     document.title = lang === "zh" ? "马钰翔 | 个人主页" : "Yuxiang Ma";
     document.querySelectorAll("[data-i]").forEach(el => el.textContent = u[el.dataset.i]);
     document.querySelectorAll("[data-k]").forEach(el => el.textContent = T(S[el.dataset.k]));
-    document.querySelectorAll("[data-g]").forEach(el => el.textContent = u.g[el.dataset.g]);
     document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
     document.querySelectorAll("[data-f]").forEach(b => { b.textContent = u[b.dataset.f]; b.classList.toggle("on", b.dataset.f === filter); });
 
@@ -84,11 +79,13 @@
     const adv = S.advisorUrl ? `<a href="${esc(S.advisorUrl)}">${esc(T(S.advisor))}</a>` : `<strong>${esc(T(S.advisor))}</strong>`;
     $("bio").innerHTML = esc(T(S.bio)).replace("{advisor}", adv);
     $("interests").innerHTML = S.interests.map(i => `<li>${esc(T(i))}</li>`).join("");
-    $("glanceCap").textContent = u.glance;
 
     $("newsList").innerHTML = S.news.map(n => {
-      const txt = esc(T(n));
-      return `<li><time>${esc(n.date)}</time><span>${n.url ? `<a href="${esc(n.url)}">${txt}</a>` : txt}</span></li>`;
+      const p = n.pub && S.pubs.find(x => x.id === n.pub);
+      let txt = esc(T(n));
+      if (p) txt = txt.replace("{title}", `<a class="ntitle" href="#pub-${esc(p.id)}" data-pub="${esc(p.id)}"><em>${esc(p.title)}</em></a>`);
+      const links = (n.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('<span class="sep">/</span>');
+      return `<li><time>${esc(n.date)}</time><span>${txt}${links ? ` <span class="nlinks">[${links}]</span>` : ""}</span></li>`;
     }).join("");
 
     $("legend").textContent = u.legend;
@@ -114,12 +111,12 @@
   }));
   document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; render(); }));
 
-  $("themeBtn").addEventListener("click", () => {
+  document.querySelectorAll(".theme-btn").forEach(btn => btn.addEventListener("click", () => {
     const root = document.documentElement;
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  });
+  }));
 
   const box = $("lightbox"), big = $("bigImg");
   const open = (src, alt, wide) => { big.src = src; big.alt = alt; box.classList.toggle("wide", !!wide); box.hidden = false; };
@@ -127,6 +124,17 @@
   $("pubList").addEventListener("click", e => {
     const t = e.target.closest("[data-big]");
     if (t) open(t.dataset.big, UI[lang].firstPage, true);
+  });
+  $("newsList").addEventListener("click", e => {
+    const a = e.target.closest("[data-pub]");
+    if (!a) return;
+    e.preventDefault();
+    let el = $("pub-" + a.dataset.pub);
+    if (!el) { filter = "all"; render(); el = $("pub-" + a.dataset.pub); }
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    try { history.replaceState(null, "", "#pub-" + a.dataset.pub); } catch (err) {}
   });
   box.addEventListener("click", () => { box.hidden = true; });
   document.addEventListener("keydown", e => { if (e.key === "Escape") box.hidden = true; });
